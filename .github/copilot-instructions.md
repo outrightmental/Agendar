@@ -34,8 +34,10 @@ REACT_APP_GOOGLE_CLIENT_ID=123
 
 Optional (production only):
 ```
-REACT_APP_GOOGLE_ANALYTICS_ID=G-123
+REACT_APP_SIGNAL_KEY=agendar-outright-io.f709074e5b7218d57f5329e9
 ```
+
+Signal (`src/_signal.js`) is the app's only analytics. There is no Google Analytics, and none is to be added.
 
 ### Available Commands
 
