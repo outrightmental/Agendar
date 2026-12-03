@@ -68,10 +68,9 @@ REACT_APP_GOOGLE_API_KEY=ABC
 REACT_APP_GOOGLE_CLIENT_ID=123
 ```
 
-These environment variables are optional (used only in production)
+This environment variable is optional (used only in production)
 
 ```
-REACT_APP_GOOGLE_ANALYTICS_ID=G-123
 REACT_APP_SIGNAL_KEY=agendar-outright-io.f709074e5b7218d57f5329e9
 ```
 
