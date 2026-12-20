@@ -47,14 +47,15 @@
 <body>
 <!--
   Signal's depth ladder (outrightmental/signal, sdk/web/ladder.mjs): one 1×1 image every 200 px down
-  the page, which Signal's server counts with no script, no cookie and no id. The first is the view;
-  the rest are lazy, so the browser asks for each as the reader nears it. Only a build that has
+  the page, which Signal's server counts with no script, no cookie and no id. The first is the view
+  and rungs 0 to 13 in one request (b=0-13), the rungs Chrome fetches at load anyway; the rest are
+  lazy, one a rung, so the browser asks for each as the reader nears it. Only a build that has
   REACT_APP_SIGNAL_KEY carries it: the workflows set it, a local build does not, and only the deploy
   workflow publishes, to agendar.outright.io. The app moves it into the landing page's own scroller (src/_signal.js)
   and drops it with the landing page once a person signs in.
 -->
 <% if (process.env.REACT_APP_SIGNAL_KEY) { var signalBase = 'https://in.signal.outright.io/v1/d?k=' + encodeURIComponent(process.env.REACT_APP_SIGNAL_KEY) + '&amp;p=' + encodeURIComponent('/'); %>
-<div data-signal-depth aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:1px;overflow:hidden;pointer-events:none;opacity:0"><% for (var signalAt = 0; signalAt <= 47; signalAt++) { %><img src="<%= signalBase %>&amp;b=<%= signalAt %>-<%= signalAt %>" alt="" width="1" height="1"<%= signalAt > 0 ? ' loading="lazy"' : '' %> decoding="async" referrerpolicy="no-referrer" style="position:absolute;left:0;top:<%= signalAt * 200 %>px"><% } %><img src="<%= signalBase %>&amp;e=1" alt="" width="1" height="1" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="position:absolute;left:0;bottom:0"></div>
+<div data-signal-depth aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:1px;overflow:hidden;pointer-events:none;opacity:0"><img src="<%= signalBase %>&amp;b=0-13" alt="" width="1" height="1" decoding="async" referrerpolicy="no-referrer" style="position:absolute;left:0;top:0px"><% for (var signalAt = 14; signalAt <= 47; signalAt++) { %><img src="<%= signalBase %>&amp;b=<%= signalAt %>-<%= signalAt %>" alt="" width="1" height="1" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="position:absolute;left:0;top:<%= signalAt * 200 %>px"><% } %><img src="<%= signalBase %>&amp;e=1" alt="" width="1" height="1" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="position:absolute;left:0;bottom:0"></div>
 <% } %>
 
 <div id="static-content-example">

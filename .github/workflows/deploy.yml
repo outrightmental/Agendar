@@ -50,10 +50,10 @@ jobs:
           # Signal's public stream key (not a secret): the landing page's depth ladder and web client (src/_signal.js)
           REACT_APP_SIGNAL_KEY: agendar-outright-io.f709074e5b7218d57f5329e9
 
-      # Signal: the page carries its depth ladder (49 rungs, the view eager and the rest lazy), first in <body>
+      # Signal: the page carries its depth ladder (36 images: rungs 0 to 13 in one eager request, 14 to 47 lazy, the end), first in <body>
       - name: Verify the Signal ladder
         run: |
-          test "$(grep -o 'in.signal.outright.io/v1/d?k=agendar-outright-io.f709074e5b7218d57f5329e9&amp;p=%2F&amp;' build/index.html | wc -l)" -eq 49
+          test "$(grep -o 'in.signal.outright.io/v1/d?k=agendar-outright-io.f709074e5b7218d57f5329e9&amp;p=%2F&amp;' build/index.html | wc -l)" -eq 36
           grep -q '<body><div data-signal-depth' build/index.html
 
       # Signal is the only analytics: the build carries no Google Analytics or Google Ads tag
